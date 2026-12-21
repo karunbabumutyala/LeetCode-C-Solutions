@@ -21,13 +21,16 @@ char* reverseVowels(char* s) {
     char * start =s,*end = s+strlen(s)-1;
     while(start<=end)
     {
-        //first vowel
+        // METHOD -1
+      /*  //first vowel
         while(*start)
         {
             if(isvowel(*start))
                 break;
             start++;
         }
+        
+        
         //last vowel
         while(start<=end)
         {
@@ -40,8 +43,30 @@ char* reverseVowels(char* s) {
             }
             end--;
         }
+        
         start++;
-        end--;
+        end--;*/
+        
+        //METHOD -2
+        
+        //find the first vowel    
+        while(start < end && !isvowel(*start))
+            start++;
+        
+           // Find last vowel
+        while(start < end && !isvowel(*end))
+            end--;
+
+        // Swap vowels
+        if(start < end)
+        {
+            char t = *start;
+            *start = *end;
+            *end = t;
+
+            start++;
+            end--;
+        }
     }
     return s;
     
